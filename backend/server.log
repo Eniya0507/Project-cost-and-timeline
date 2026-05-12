@@ -1,0 +1,25 @@
+
+  PPCAT running at: http://localhost:5000
+
+ * Serving Flask app 'app'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 123-840-337
+ * Detected change in 'c:\\Users\\eniya\\OneDrive\\Desktop\\ppcat\\backend\\app.py', reloading
+
+  PPCAT running at: http://localhost:5000
+
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 123-840-337
+ * Detected change in 'c:\\Users\\eniya\\OneDrive\\Desktop\\ppcat\\backend\\train_model.py', reloading
+
+  PPCAT running at: http://localhost:5000
+
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 123-840-337

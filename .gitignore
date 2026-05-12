@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.env
+venv/
+env/
+
+# Sensitive data
+backend/users.json
+backend/history.json
+
+# Models (large binary files)
+backend/models/*.pkl
+
+# IDE
+.vscode/
+.idea/

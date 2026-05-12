@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – Prediction</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fa-solid fa-diagram-project"></i></div>
+      <h2>Predicting Project Cost and Timeline</h2>
+      <p>PPCAT v1.0</p>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Main</div>
+      <a class="nav-item" href="index.html"><i class="fa-solid fa-house"></i> <span>Project Details</span></a>
+      <a class="nav-item" href="roles.html"><i class="fa-solid fa-users-gear"></i> <span>Team Roles</span></a>
+      <a class="nav-item active" href="prediction.html"><i class="fa-solid fa-chart-line"></i> <span>Prediction</span></a>
+      <a class="nav-item" href="dashboard.html"><i class="fa-solid fa-gauge"></i> <span>Dashboard</span></a>
+      <a class="nav-item" href="history.html"><i class="fa-solid fa-clock-rotate-left"></i> <span>History</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        <div class="user-info">
+          <div class="user-name" id="sidebarName">—</div>
+          <div class="user-role">Member</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h3>Prediction Results</h3>
+        <p>AI-estimated cost and timeline for your project</p>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-badge"><i class="fa-solid fa-circle-user"></i> <span id="topbarName">—</span></div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- Loading state -->
+      <div id="loadingState" style="text-align:center; padding:60px 0;">
+        <i class="fa-solid fa-spinner fa-spin" style="font-size:2.5rem; color:#0f3460;"></i>
+        <p style="margin-top:16px; color:#888; font-size:0.95rem;">Calculating prediction...</p>
+      </div>
+
+      <!-- Error state -->
+      <div id="errorState" style="display:none; text-align:center; padding:60px 0;">
+        <i class="fa-solid fa-triangle-exclamation" style="font-size:2.5rem; color:#e53935;"></i>
+        <p style="margin-top:16px; color:#e53935; font-size:0.95rem;" id="errorMsg">Something went wrong.</p>
+        <button class="btn-secondary" style="margin-top:20px;" onclick="window.location.href='roles.html'">
+          <i class="fa-solid fa-arrow-left"></i> Go Back
+        </button>
+      </div>
+
+      <!-- Results -->
+      <div id="resultsState" style="display:none;">
+
+        <!-- Steps -->
+        <div class="steps-bar">
+          <div class="step done"><span><i class="fa-solid fa-check" style="font-size:0.7rem"></i></span> Project Info</div>
+          <div class="step-line"></div>
+          <div class="step done"><span><i class="fa-solid fa-check" style="font-size:0.7rem"></i></span> Team Roles</div>
+          <div class="step-line"></div>
+          <div class="step active"><span>3</span> Prediction</div>
+        </div>
+
+        <!-- Top metric cards -->
+        <div class="stat-row" style="grid-template-columns: repeat(3,1fr);">
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+            <div class="stat-info">
+              <div class="stat-label">Total Cost</div>
+              <div class="stat-value" id="r-total" style="font-size:1.1rem;">—</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon purple"><i class="fa-solid fa-calendar-days"></i></div>
+            <div class="stat-info">
+              <div class="stat-label">Duration</div>
+              <div class="stat-value" id="r-days">—</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="fa-solid fa-clock"></i></div>
+            <div class="stat-info">
+              <div class="stat-label">Duration (Months)</div>
+              <div class="stat-value" id="r-months">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Risk Analysis panel -->
+        <div class="panel risk-analysis-panel" id="riskPanel" style="margin-bottom:24px;">
+          <div class="panel-header">
+            <div class="panel-icon" id="riskPanelIcon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div>
+              <h2>Risk Analysis</h2>
+              <p>Automated risk assessment based on project parameters</p>
+            </div>
+            <div style="margin-left:auto;">
+              <span class="risk-badge" id="riskBadge">—</span>
+            </div>
+          </div>
+          <div class="panel-body" style="display:flex; align-items:center; gap:16px; padding:20px 28px;">
+            <div class="risk-icon-large" id="riskIconLarge">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+              <div style="font-size:0.75rem; color:#888; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Risk Level</div>
+              <div style="font-size:1.6rem; font-weight:800; margin:4px 0;" id="r-risk">—</div>
+              <div style="font-size:0.85rem; color:#555;" id="r-risk-reason">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Research Resources panel (shown only for research projects) -->
+        <div class="panel" id="researchResourcesPanel" style="display:none; margin-bottom:24px;">
+          <div class="panel-header">
+            <div class="panel-icon"><i class="fa-solid fa-flask"></i></div>
+            <div><h2>Recommended Research Resources</h2><p>Tools and resources identified for this project</p></div>
+          </div>
+          <div class="panel-body">
+            <ul id="researchResourcesList" style="list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:10px;"></ul>
+          </div>
+        </div>
+
+        <!-- Charts row: Pie + Bar -->
+        <div class="charts-row" style="margin-bottom:24px;">
+
+          <!-- Cost Breakdown Pie Chart -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-icon"><i class="fa-solid fa-chart-pie"></i></div>
+              <div><h2>Cost Breakdown</h2><p>How the budget is distributed</p></div>
+            </div>
+            <div class="panel-body chart-panel-body">
+              <div class="chart-wrap">
+                <canvas id="costPieChart"></canvas>
+              </div>
+              <div id="breakdownBody" class="breakdown-legend"></div>
+            </div>
+          </div>
+
+          <!-- Timeline Bar Chart -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-icon"><i class="fa-solid fa-chart-bar"></i></div>
+              <div><h2>Timeline Phases</h2><p>Days allocated per project phase</p></div>
+            </div>
+            <div class="panel-body chart-panel-body">
+              <div class="chart-wrap">
+                <canvas id="timelineBarChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Project summary -->
+        <div class="panel" style="margin-bottom:24px;">
+          <div class="panel-header">
+            <div class="panel-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+            <div><h2>Project Summary</h2><p>Inputs used for this prediction</p></div>
+          </div>
+          <div class="panel-body">
+            <table class="summary-table" id="summaryBody"></table>
+          </div>
+        </div>
+
+        <!-- Timeline panel -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-icon"><i class="fa-solid fa-timeline"></i></div>
+            <div><h2>Project Timeline</h2><p>Estimated schedule breakdown</p></div>
+          </div>
+          <div class="panel-body">
+            <div class="timeline-row">
+              <div class="timeline-item">
+                <div class="tl-icon blue"><i class="fa-solid fa-flag"></i></div>
+                <div class="tl-label">Start</div>
+                <div class="tl-value">Day 1</div>
+              </div>
+              <div class="tl-line"></div>
+              <div class="timeline-item">
+                <div class="tl-icon purple"><i class="fa-solid fa-code"></i></div>
+                <div class="tl-label">Development</div>
+                <div class="tl-value" id="tl-dev">—</div>
+              </div>
+              <div class="tl-line"></div>
+              <div class="timeline-item">
+                <div class="tl-icon green"><i class="fa-solid fa-vial"></i></div>
+                <div class="tl-label">Testing</div>
+                <div class="tl-value" id="tl-test">—</div>
+              </div>
+              <div class="tl-line"></div>
+              <div class="timeline-item">
+                <div class="tl-icon" style="background:#fff3e0; color:#e65100;"><i class="fa-solid fa-rocket"></i></div>
+                <div class="tl-label">Delivery</div>
+                <div class="tl-value" id="tl-end">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-group" style="margin-top:24px;">
+          <button class="btn-secondary" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-rotate-left"></i> Start New Project
+          </button>
+          <button class="btn-primary" id="btnDownloadReport" onclick="downloadReport()">
+            <i class="fa-solid fa-file-pdf"></i> Download Report
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="users.js"></script>
+  <script src="script.js"></script>
+  <script>checkAuth(); loadPrediction();</script>
+</body>
+</html>

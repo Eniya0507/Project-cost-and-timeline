@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – Team Roles</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fa-solid fa-diagram-project"></i></div>
+      <h2>Predicting Project Cost and Timeline</h2>
+      <p>PPCAT v1.0</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Main</div>
+      <a class="nav-item" href="index.html">
+        <i class="fa-solid fa-house"></i> <span>Project Details</span>
+      </a>
+      <a class="nav-item active" href="roles.html">
+        <i class="fa-solid fa-users-gear"></i> <span>Team Roles</span>
+      </a>
+      <a class="nav-item" href="prediction.html">
+        <i class="fa-solid fa-chart-line"></i> <span>Prediction</span>
+      </a>
+      <a class="nav-item" href="dashboard.html">
+        <i class="fa-solid fa-gauge"></i> <span>Dashboard</span>
+      </a>
+      <a class="nav-item" href="history.html">
+        <i class="fa-solid fa-clock-rotate-left"></i> <span>History</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        <div class="user-info">
+          <div class="user-name" id="sidebarName">—</div>
+          <div class="user-role">Member</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main-area">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h3>Team Roles</h3>
+        <p>Step 2 of 3 — Assign team members to roles</p>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-badge"><i class="fa-solid fa-circle-user"></i> <span id="topbarName">—</span></div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- Steps -->
+      <div class="steps-bar">
+        <div class="step done"><span><i class="fa-solid fa-check" style="font-size:0.7rem"></i></span> Project Info</div>
+        <div class="step-line"></div>
+        <div class="step active"><span>2</span> Team Roles</div>
+        <div class="step-line"></div>
+        <div class="step"><span>3</span> Prediction</div>
+      </div>
+
+      <!-- Roles panel -->
+      <div class="panel" style="margin-bottom:24px;">
+        <div class="panel-header">
+          <div class="panel-icon"><i class="fa-solid fa-users-gear"></i></div>
+          <div>
+            <h2>Assign Team Members</h2>
+            <p id="rolesSubtitle">Enter a name and role for each team member</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="form-group" style="max-width:340px;">
+            <label for="projectType"><i class="fa-solid fa-briefcase"></i> Project Type</label>
+            <select id="projectType" onchange="showRoles()">
+              <option value="">Select project type</option>
+              <option value="software">Software</option>
+              <option value="hardware">Hardware</option>
+              <option value="construction">Construction</option>
+              <option value="research">Research</option>
+            </select>
+          </div>
+          <div id="rolesContainer"></div>
+
+          <div class="btn-group" style="margin-top:24px;">
+            <button class="btn-primary" onclick="submitRoles()">
+              <i class="fa-solid fa-check"></i> Submit
+            </button>
+            <button class="btn-secondary" onclick="window.location.href='index.html'">
+              <i class="fa-solid fa-arrow-left"></i> Back
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Success message -->
+      <div class="result-box" id="successMsg">
+        <div class="result-box-header" style="background:linear-gradient(135deg,#2e7d32,#43a047);">
+          <i class="fa-solid fa-circle-check"></i> Team roles saved successfully!
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="users.js"></script>
+  <script src="script.js"></script>
+  <script>checkAuth(); initRolesPage();</script>
+</body>
+</html>

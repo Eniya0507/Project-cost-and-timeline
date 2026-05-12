@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – Project Details</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fa-solid fa-diagram-project"></i></div>
+      <h2>Predicting Project Cost and Timeline</h2>
+      <p>PPCAT v1.0</p>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Main</div>
+      <a class="nav-item active" href="index.html"><i class="fa-solid fa-house"></i> <span>Project Details</span></a>
+      <a class="nav-item" href="roles.html"><i class="fa-solid fa-users-gear"></i> <span>Team Roles</span></a>
+      <a class="nav-item" href="prediction.html"><i class="fa-solid fa-chart-line"></i> <span>Prediction</span></a>
+      <a class="nav-item" href="dashboard.html"><i class="fa-solid fa-gauge"></i> <span>Dashboard</span></a>
+      <a class="nav-item" href="history.html"><i class="fa-solid fa-clock-rotate-left"></i> <span>History</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        <div class="user-info">
+          <div class="user-name" id="sidebarName">—</div>
+          <div class="user-role">Member</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h3>Project Details</h3>
+        <p>Step 1 of 3 — Fill in your project information</p>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-badge"><i class="fa-solid fa-circle-user"></i> <span id="topbarName">—</span></div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <div class="steps-bar">
+        <div class="step active"><span>1</span> Project Info</div>
+        <div class="step-line"></div>
+        <div class="step"><span>2</span> Team Roles</div>
+        <div class="step-line"></div>
+        <div class="step"><span>3</span> Prediction</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-icon"><i class="fa-solid fa-pen-to-square"></i></div>
+          <div>
+            <h2>Project Information</h2>
+            <p>Select a project type to see relevant fields</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <form id="projectForm" novalidate>
+
+            <!-- Project Type — always visible -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="projectType"><i class="fa-solid fa-briefcase"></i> Project Type</label>
+                <select id="projectType" onchange="switchProjectType()">
+                  <option value="">Select type</option>
+                  <option value="software">Software</option>
+                  <option value="hardware">Hardware</option>
+                  <option value="construction">Construction</option>
+                  <option value="research">Research</option>
+                </select>
+                <span class="error-msg" id="err-projectType"></span>
+              </div>
+              <div class="form-group">
+                <label for="complexity"><i class="fa-solid fa-gauge-high"></i> Complexity</label>
+                <select id="complexity">
+                  <option value="">Select complexity</option>
+                  <option>Low</option>
+                  <option>Medium</option>
+                  <option>High</option>
+                </select>
+                <span class="error-msg" id="err-complexity"></span>
+              </div>
+            </div>
+
+            <!-- Team Size — always visible -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="teamSize"><i class="fa-solid fa-users"></i> Team Size</label>
+                <input type="number" id="teamSize" placeholder="e.g. 5" min="1">
+                <span class="error-msg" id="err-teamSize"></span>
+              </div>
+              <!-- Placeholder for second column (filled per type) -->
+              <div class="form-group" id="col2-field"></div>
+            </div>
+
+            <!-- ── SOFTWARE fields ── -->
+            <div id="fields-software" class="type-fields" style="display:none;">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="features"><i class="fa-solid fa-list-check"></i> Number of Features</label>
+                  <input type="number" id="features" placeholder="e.g. 10" min="1">
+                  <span class="error-msg" id="err-features"></span>
+                </div>
+                <div class="form-group">
+                  <label for="experience"><i class="fa-solid fa-star"></i> Avg. Developer Experience (yrs)</label>
+                  <input type="number" id="experience" placeholder="e.g. 3" min="0">
+                  <span class="error-msg" id="err-experience"></span>
+                </div>
+              </div>
+              <div class="form-group" style="max-width:50%;">
+                <label for="projectSize"><i class="fa-solid fa-layer-group"></i> Project Size</label>
+                <select id="projectSize">
+                  <option value="">Select size</option>
+                  <option>Small</option>
+                  <option>Medium</option>
+                  <option>Large</option>
+                </select>
+                <span class="error-msg" id="err-projectSize"></span>
+              </div>
+            </div>
+
+            <!-- ── HARDWARE fields ── -->
+            <div id="fields-hardware" class="type-fields" style="display:none;">
+
+              <!-- Project Title + Recommend button -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="projectTitle"><i class="fa-solid fa-heading"></i> Project Title</label>
+                  <input type="text" id="projectTitle" placeholder="e.g. Line Following Robot">
+                  <span class="error-msg" id="err-projectTitle"></span>
+                </div>
+                <div class="form-group" style="display:flex; align-items:flex-end;">
+                  <button type="button" class="btn-primary" style="width:100%;" onclick="recommendComponents()">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Recommend
+                  </button>
+                </div>
+              </div>
+
+              <!-- Confidence badge -->
+              <div id="recommendBadge" style="display:none; margin-bottom:14px;">
+                <span id="confidenceTag" class="confidence-tag"></span>
+                <span id="matchedKws" style="font-size:0.78rem; color:#888; margin-left:8px;"></span>
+              </div>
+
+              <div class="form-group">
+                <label><i class="fa-solid fa-microchip"></i> Components / Tools</label>
+                <div id="componentsContainer"></div>
+                <button type="button" class="btn-secondary" style="margin-top:10px; padding:8px 16px; font-size:0.82rem;" onclick="addComponent()">
+                  <i class="fa-solid fa-plus"></i> Add Component
+                </button>
+                <span class="error-msg" id="err-components"></span>
+              </div>
+
+              <!-- Live total material cost -->
+              <div id="materialTotal" style="display:none; margin-top:4px; padding:12px 16px; background:#f0f2f8; border-radius:10px; font-size:0.88rem; color:#333;">
+                <i class="fa-solid fa-indian-rupee-sign" style="color:#0f3460;"></i>
+                Total Material Cost: <strong id="materialTotalVal">0</strong>
+              </div>
+
+            </div>
+
+            <!-- ── CONSTRUCTION fields ── -->
+            <div id="fields-construction" class="type-fields" style="display:none;">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="area"><i class="fa-solid fa-ruler-combined"></i> Area (sq ft)</label>
+                  <input type="number" id="area" placeholder="e.g. 2000" min="1">
+                  <span class="error-msg" id="err-area"></span>
+                </div>
+                <div class="form-group">
+                  <label for="materialCost"><i class="fa-solid fa-cubes"></i> Material Cost per sq ft (₹)</label>
+                  <input type="number" id="materialCost" placeholder="e.g. 1500" min="1">
+                  <span class="error-msg" id="err-materialCost"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── RESEARCH fields ── -->
+            <div id="fields-research" class="type-fields" style="display:none;">
+
+              <!-- Project Title + Recommend button -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="researchTitle"><i class="fa-solid fa-heading"></i> Project Title</label>
+                  <input type="text" id="researchTitle" placeholder="e.g. AI-based Healthcare Research System">
+                  <span class="error-msg" id="err-researchTitle"></span>
+                </div>
+                <div class="form-group" style="display:flex; align-items:flex-end;">
+                  <button type="button" class="btn-primary" style="width:100%;" onclick="recommendResearch()">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Recommend
+                  </button>
+                </div>
+              </div>
+
+              <!-- Confidence badge -->
+              <div id="researchRecommendBadge" style="display:none; margin-bottom:14px;">
+                <span id="researchConfidenceTag" class="confidence-tag"></span>
+                <span id="researchMatchedKws" style="font-size:0.78rem; color:#888; margin-left:8px;"></span>
+              </div>
+
+              <!-- Auto-predicted output panel (shown after Auto-Recommend) -->
+              <div id="researchPredictedPanel" style="display:none; margin-bottom:18px; padding:18px 20px; background:#f0f7ff; border:1.5px solid #b3d1f7; border-radius:12px;">
+                <div style="font-size:0.8rem; font-weight:700; color:#0f3460; margin-bottom:12px;">
+                  <i class="fa-solid fa-circle-check" style="color:#2e7d32;"></i> Prediction Results
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+                  <div style="background:#fff; border-radius:8px; padding:12px 16px; border:1px solid #e4e7f0;">
+                    <div style="font-size:0.72rem; color:#888; font-weight:600;">ESTIMATED DURATION</div>
+                    <div style="font-size:1.2rem; font-weight:800; color:#0f3460; margin-top:4px;" id="researchOutDuration">—</div>
+                  </div>
+                  <div style="background:#fff; border-radius:8px; padding:12px 16px; border:1px solid #e4e7f0;">
+                    <div style="font-size:0.72rem; color:#888; font-weight:600;">PREDICTED COST</div>
+                    <div style="font-size:1.2rem; font-weight:800; color:#533483; margin-top:4px;" id="researchOutCost">—</div>
+                  </div>
+                </div>
+                <div style="font-size:0.8rem; font-weight:600; color:#444; margin-bottom:8px;">
+                  <i class="fa-solid fa-flask" style="color:#0f3460;"></i> Recommended Resources
+                </div>
+                <ul id="researchResourcesList" style="list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:8px;"></ul>
+              </div>
+
+              <span class="error-msg" id="err-researchTitle2"></span>
+            </div>
+
+            <div class="btn-group" style="margin-top:8px;">
+              <button type="button" class="btn-primary" onclick="validateForm()">
+                <i class="fa-solid fa-arrow-right"></i> Next: Team Roles
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="users.js"></script>
+  <script src="script.js"></script>
+  <script>checkAuth();</script>
+</body>
+</html>

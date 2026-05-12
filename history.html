@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – Project History</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fa-solid fa-diagram-project"></i></div>
+      <h2>Predicting Project Cost and Timeline</h2>
+      <p>PPCAT v1.0</p>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Main</div>
+      <a class="nav-item" href="index.html"><i class="fa-solid fa-house"></i> <span>Project Details</span></a>
+      <a class="nav-item" href="roles.html"><i class="fa-solid fa-users-gear"></i> <span>Team Roles</span></a>
+      <a class="nav-item" href="prediction.html"><i class="fa-solid fa-chart-line"></i> <span>Prediction</span></a>
+      <a class="nav-item" href="dashboard.html"><i class="fa-solid fa-gauge"></i> <span>Dashboard</span></a>
+      <a class="nav-item active" href="history.html"><i class="fa-solid fa-clock-rotate-left"></i> <span>History</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        <div class="user-info">
+          <div class="user-name" id="sidebarName">—</div>
+          <div class="user-role">Member</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h3>Project History</h3>
+        <p>All predictions made in this session</p>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-badge"><i class="fa-solid fa-circle-user"></i> <span id="topbarName">—</span></div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- Stats row -->
+      <div class="stat-row" style="grid-template-columns: repeat(3,1fr); margin-bottom:28px;">
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fa-solid fa-clock-rotate-left"></i></div>
+          <div class="stat-info">
+            <div class="stat-label">Total Predictions</div>
+            <div class="stat-value" id="statTotal">—</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div class="stat-info">
+            <div class="stat-label">High Risk Projects</div>
+            <div class="stat-value" id="statHighRisk">—</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="stat-info">
+            <div class="stat-label">Low Risk Projects</div>
+            <div class="stat-value" id="statLowRisk">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- History panel -->
+      <div class="panel" id="historyPanel">
+        <div class="panel-header">
+          <div class="panel-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+          <div>
+            <h2>All Projects</h2>
+            <p id="historyCount">0 records</p>
+          </div>
+          <button class="btn-clear-hist" onclick="clearHistory()" style="margin-left:auto;">
+            <i class="fa-solid fa-trash"></i> Clear History
+          </button>
+        </div>
+        <div class="panel-body" style="padding:0;">
+
+          <!-- Empty state -->
+          <div id="historyEmpty" style="display:none; text-align:center; padding:60px 20px; color:#aaa;">
+            <i class="fa-solid fa-folder-open" style="font-size:2.5rem; margin-bottom:14px; display:block;"></i>
+            <p style="font-size:0.95rem; font-weight:600; color:#888;">No history available</p>
+            <p style="font-size:0.82rem; margin-top:6px;">Run a prediction to see it here.</p>
+            <button class="btn-primary" style="margin-top:20px;" onclick="window.location.href='index.html'">
+              <i class="fa-solid fa-plus"></i> New Prediction
+            </button>
+          </div>
+
+          <!-- History table -->
+          <div class="hist-table-wrap">
+            <table class="hist-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Project Title</th>
+                  <th>Type</th>
+                  <th>Cost</th>
+                  <th>Duration</th>
+                  <th>Risk</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="users.js"></script>
+  <script src="script.js"></script>
+  <script>checkAuth(); loadHistory();</script>
+</body>
+</html>

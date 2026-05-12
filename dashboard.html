@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – Summary</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fa-solid fa-diagram-project"></i></div>
+      <h2>Predicting Project Cost and Timeline</h2>
+      <p>PPCAT v1.0</p>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Main</div>
+      <a class="nav-item" href="index.html"><i class="fa-solid fa-house"></i> <span>Project Details</span></a>
+      <a class="nav-item" href="roles.html"><i class="fa-solid fa-users-gear"></i> <span>Team Roles</span></a>
+      <a class="nav-item" href="prediction.html"><i class="fa-solid fa-chart-line"></i> <span>Prediction</span></a>
+      <a class="nav-item active" href="dashboard.html"><i class="fa-solid fa-gauge"></i> <span>Dashboard</span></a>
+      <a class="nav-item" href="history.html"><i class="fa-solid fa-clock-rotate-left"></i> <span>History</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        <div class="user-info">
+          <div class="user-name" id="sidebarName">—</div>
+          <div class="user-role">Member</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h3>Dashboard</h3>
+        <p>Session summary — costs, durations and risk across all predictions</p>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-primary" style="padding:8px 18px;font-size:0.82rem;" onclick="loadDashboard()">
+          <i class="fa-solid fa-rotate"></i> Refresh
+        </button>
+        <div class="topbar-badge"><i class="fa-solid fa-circle-user"></i> <span id="topbarName">—</span></div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ── Empty state (shown when no data) ── -->
+      <div id="dashEmpty" style="display:none; text-align:center; padding:80px 20px;">
+        <i class="fa-solid fa-chart-simple" style="font-size:3rem; color:#d0d4e8; margin-bottom:16px; display:block;"></i>
+        <p style="font-size:1rem; font-weight:700; color:#888;">No projects yet</p>
+        <p style="font-size:0.85rem; color:#aaa; margin-top:6px;">Run a prediction to see your dashboard populate.</p>
+        <button class="btn-primary" style="margin-top:24px;" onclick="window.location.href='index.html'">
+          <i class="fa-solid fa-plus"></i> New Prediction
+        </button>
+      </div>
+
+      <!-- ── Dashboard content (hidden until data loads) ── -->
+      <div id="dashContent" style="display:none;">
+
+        <!-- 4 Summary stat cards -->
+        <div class="stat-row" style="grid-template-columns:repeat(4,1fr); margin-bottom:28px;">
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="fa-solid fa-folder-open"></i></div>
+            <div class="stat-info">
+              <div class="stat-label">Total Projects</div>
+              <div class="stat-value" id="dTotal">—</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon purple"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+            <div class="stat-info">
+              <div class="stat-label">Avg. Cost</div>
+              <div class="stat-value" id="dAvgCost" style="font-size:1.1rem;">—</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="fa-solid fa-calendar-days"></i></div>
+            <div class="stat-info">
+              <div class="stat-label">Avg. Duration</div>
+              <div class="stat-value" id="dAvgDur">—</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:#ffebee;color:#c62828;">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-label">High Risk</div>
+              <div class="stat-value" id="dHighRisk">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts row: Bar + Line -->
+        <div class="charts-row" style="margin-bottom:28px;">
+
+          <!-- Cost Bar Chart -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-icon"><i class="fa-solid fa-chart-bar"></i></div>
+              <div><h2>Cost per Project</h2><p>Estimated cost (₹) for each prediction</p></div>
+            </div>
+            <div class="panel-body" style="padding:20px 24px;">
+              <div style="position:relative; height:260px;">
+                <canvas id="dashCostChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Duration Line Chart -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-icon"><i class="fa-solid fa-chart-line"></i></div>
+              <div><h2>Duration per Project</h2><p>Estimated duration (days) for each prediction</p></div>
+            </div>
+            <div class="panel-body" style="padding:20px 24px;">
+              <div style="position:relative; height:260px;">
+                <canvas id="dashDurChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- History table -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+            <div>
+              <h2>Project History</h2>
+              <p id="dashCount">0 records</p>
+            </div>
+            <button class="btn-clear-hist" onclick="clearHistory()" style="margin-left:auto;">
+              <i class="fa-solid fa-trash"></i> Clear
+            </button>
+          </div>
+          <div class="panel-body" style="padding:0;">
+            <div class="hist-table-wrap">
+              <table class="hist-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Project Title</th>
+                    <th>Type</th>
+                    <th>Cost</th>
+                    <th>Duration</th>
+                    <th>Risk</th>
+                    <th>Timestamp</th>
+                  </tr>
+                </thead>
+                <tbody id="dashHistBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /dashContent -->
+    </div>
+  </div>
+
+  <script src="users.js"></script>
+  <script src="script.js"></script>
+  <script>checkAuth(); loadDashboard();</script>
+</body>
+</html>
